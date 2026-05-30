@@ -1,0 +1,32 @@
+# Agentic Core
+langchain
+langchain-community
+langchain-openai  # Can be used with local LLMs via OpenAI-compatible APIs
+langchain-ollama
+
+# Data Extraction
+pdfplumber
+python-docx
+python-pptx
+beautifulsoup4
+tika
+
+# Vector Store & Embeddings
+chromadb
+sentence-transformers
+faiss-cpu
+
+# Utilities
+pydantic
+python-dotenv
+requests
+mermaid-py
+
+# Documentation Generation
+markdown
+pypandoc
+# marp-cli  # Note: This should be installed via npm (npm install -g @marp-team/marp-cli)
+
+# Web API
+fastapi
+uvicorn

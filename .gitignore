@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+chroma_db/
+exports/
+backend_out.log
+backend_log.txt
+error.log
+final_error.log
+.env
+.DS_Store

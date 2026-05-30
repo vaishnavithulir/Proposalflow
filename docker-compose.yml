@@ -1,0 +1,49 @@
+services:
+  # LLM Engine
+  ollama:
+    image: ollama/ollama:latest
+    container_name: agent_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  # Vector Database
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: agent_chroma
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/chroma/data
+
+  # Knowledge Base & Visual Agent Builder
+  flowwise:
+    image: flowiseai/flowise:latest
+    container_name: agent_flowwise
+    environment:
+      - PORT=3000
+    ports:
+      - "3000:3000"
+    volumes:
+      - flowwise_data:/root/.flowise
+
+  # S3 Compatible Storage
+  minio:
+    image: minio/minio:latest
+    container_name: agent_minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: password123
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+
+volumes:
+  ollama_data:
+  chroma_data:
+  flowwise_data:
+  minio_data:
