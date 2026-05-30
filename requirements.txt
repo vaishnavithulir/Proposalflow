@@ -30,3 +30,4 @@ pypandoc
 # Web API
 fastapi
 uvicorn
+python-multipart
