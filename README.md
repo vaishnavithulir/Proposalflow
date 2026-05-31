@@ -1,35 +1,59 @@
-# ProposalFlow AI: Technical Proposal Automation Platform
+# 🚀 ProposalFlow AI
 
-An autonomous, open-source platform that transforms customer RFP/RFI data into technical proposals, architecture diagrams, and demo scaffolds. Designed to replace enterprise tools like AWS Bedrock and Claude with 100% open-source alternatives.
+[![Frontend](https://img.shields.io/badge/Frontend-React%20%7C%20Vite-blue.svg)](#)
+[![Backend](https://img.shields.io/badge/Backend-FastAPI-009688.svg)](#)
+[![AI Stack](https://img.shields.io/badge/AI-LangChain%20%7C%20Ollama-ff69b4.svg)](#)
 
-## 🎯 Project Objective
-Design and implement a platform that automates:
-- **Requirements Extraction** from RFP/RFI documents (PDF/Word).
-- **Architecture Mapping** to open-source and cloud services.
-- **Diagram Generation** using Mermaid.
-- **Document & Deck Creation** via Pandoc and Marp.
+**ProposalFlow AI** is an autonomous, full-stack platform designed to instantly transform complex customer RFP/RFI documents into structured technical proposals, architectural diagrams, and executive presentations.
 
-## 🏗️ Architecture Stack
+By leveraging powerful Large Language Models and Retrieval-Augmented Generation (RAG), this platform replaces expensive enterprise solutions with a highly scalable, privacy-first alternative.
 
-Based on your requirements, we have integrated the following modern stack:
+## ✨ Key Features
+- **Intelligent Requirements Extraction:** Automatically parses unstructured PDF and Word documents to extract core objectives and metadata.
+- **RAG-Powered Analysis:** Utilizes **LangChain** and **ChromaDB** to map extracted requirements against historical datasets for highly accurate proposal generation.
+- **Local & Cloud AI Engines:** Supports flexible LLM orchestration via **Ollama** (for local privacy) and **Groq** (for blazing-fast cloud inference).
+- **Automated Document Generation:** Instantly outputs formatted `.docx` proposals and `.pptx` slide decks using Python document processing libraries.
+- **Dynamic Frontend Dashboard:** Features a beautiful, responsive React dashboard with a built-in AI Chatbot for iterative proposal refinement.
 
-| Component | Choice | Purpose |
-| :--- | :--- | :--- |
-| **Agents (AgentCore)** | **LangChain** | Framework for building modular agents with memory and tool-calling capabilities. |
-| **Knowledge Base** | **Flowwise** | Visual low-code platform for multi-agent RAG pipelines. |
-| **LLM Engine** | **Ollama** | Local LLM hosting (Llama 3, Mistral, etc.) for privacy and performance. |
-| **Vector Index** | **ChromaDB** | High-performance semantic retrieval and similarity search. |
-| **Storage (S3)** | **MinIO** | S3-compatible object storage for document ingestion. |
-| **Diagrams** | **Mermaid** | Automated architectural visualization. |
-| **Version Control** | **GitHub** | Managing versioned outputs and feedback loops. |
+## 🛠️ Technology Stack
+### Frontend
+- **React 18** (Vite)
+- **Lucide Icons**
+- **Vanilla CSS** (Custom Glassmorphism Design System)
+- Hosted on **Netlify**
 
-## 🚀 Getting Started
+### Backend
+- **FastAPI** (Python 3)
+- **Uvicorn**
+- **LangChain**
+- Hosted on **Render**
 
-1. **Infrastructure**: All components are containersized. Run `docker-compose up -d` to launch the stack.
-2. **Frontend**: Open `index.html` to access the Management Dashboard.
-3. **Agent Logic**: Located in the `/agents` directory.
+### Data & AI
+- **ChromaDB** (Vector Indexing)
+- **Groq API / Ollama** (LLM inference)
+- **pdfplumber / python-docx** (Document processing)
 
-## 🎨 Design System
-- **Theme**: Obsidian Dark
-- **Accents**: Cyber Blue (#00f2ff) & Electric Purple (#7000ff)
-- **Typography**: Inter / Outfit
+## 💻 Local Setup Instructions
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/vaishnavithulir/Proposalflow.git
+cd Proposalflow
+```
+
+### 2. Start the Backend
+```bash
+cd backend
+pip install -r ../requirements.txt
+export GROQ_API_KEY="your-api-key"
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+### 3. Start the Frontend
+In a new terminal window:
+```bash
+cd frontend
+npm install
+npm run dev
+```
+The dashboard will be available at `http://localhost:5173`.
